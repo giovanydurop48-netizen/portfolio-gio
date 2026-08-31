@@ -1,0 +1,121 @@
+import { useState } from "react";
+import { projects } from "../data";
+
+function Projects() {
+
+  const [activeCategory, setActiveCategory] = useState("All");
+
+  const categories = [
+    "All",
+    ...new Set(projects.map((project) => project.category)),
+  ];
+
+  const filteredProjects =
+    activeCategory === "All"
+      ? projects
+      : projects.filter(
+          (project) => project.category === activeCategory
+        );
+
+  return (
+    <section
+      id="projects"
+      className="px-6 py-24"
+    >
+      <div className="mx-auto max-w-6xl">
+
+        {/* Heading */}
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.25em] text-cyan-400">
+              Portfolio
+            </p>
+
+            <h2 className="mt-3 text-4xl font-black text-white sm:text-5xl">
+              Selected Projects.
+            </h2>
+          </div>
+
+          {/* Filter */}
+          <div className="flex flex-wrap gap-2">
+
+            {categories.map((category) => (
+              <button
+                key={category}
+                onClick={() => setActiveCategory(category)}
+                className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
+                  activeCategory === category
+                    ? "bg-cyan-400 text-slate-950"
+                    : "border border-slate-700 text-slate-300 hover:border-cyan-400 hover:text-cyan-400"
+                }`}
+              >
+                {category}
+              </button>
+            ))}
+
+          </div>
+
+        </div>
+
+        {/* Projects */}
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+          {filteredProjects.map((project) => (
+            <article
+              key={project.id}
+              className="overflow-hidden rounded-3xl border border-white/10 bg-slate-900 transition duration-300 hover:-translate-y-2 hover:border-cyan-400/30"
+            >
+
+              <img
+                src={project.image}
+                alt={project.title}
+                className="h-52 w-full object-cover"
+              />
+
+              <div className="p-6">
+
+                <p className="text-xs font-bold uppercase tracking-wider text-cyan-400">
+                  {project.category}
+                </p>
+
+                <h3 className="mt-2 text-xl font-bold text-white">
+                  {project.title}
+                </h3>
+
+                <p className="mt-3 text-sm leading-6 text-slate-400">
+                  {project.description}
+                </p>
+
+                {/* Technology */}
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {project.tech.map((technology) => (
+                    <span
+                      key={technology}
+                      className="rounded-md bg-white/5 px-3 py-1 text-xs text-slate-300"
+                    >
+                      {technology}
+                    </span>
+                  ))}
+                </div>
+
+                <a
+                  href="#"
+                  className="mt-6 inline-block text-sm font-bold text-white transition hover:text-cyan-400"
+                >
+                  View Project →
+                </a>
+
+              </div>
+
+            </article>
+          ))}
+
+        </div>
+
+      </div>
+    </section>
+  );
+}
+
+export default Projects;
