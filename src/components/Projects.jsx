@@ -2,16 +2,15 @@ import { useState } from "react";
 import { projects } from "../data";
 
 function Projects() {
-
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [activeCategory, setActiveCategory] = useState("Semua");
 
   const categories = [
-    "All",
+    "Semua",
     ...new Set(projects.map((project) => project.category)),
   ];
 
   const filteredProjects =
-    activeCategory === "All"
+    activeCategory === "Semua"
       ? projects
       : projects.filter(
           (project) => project.category === activeCategory
@@ -24,17 +23,24 @@ function Projects() {
     >
       <div className="mx-auto max-w-6xl">
 
-        {/* Heading */}
+        {/* Judul */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
 
           <div>
+
             <p className="text-sm font-bold uppercase tracking-[0.25em] text-cyan-400">
-              Portfolio
+              Proyek Saya
             </p>
 
             <h2 className="mt-3 text-4xl font-black text-white sm:text-5xl">
-              Selected Projects.
+              Sistem yang Saya Bangun.
             </h2>
+
+            <p className="mt-4 max-w-xl text-slate-400">
+              Beberapa proyek sistem yang saya kerjakan menggunakan
+              Laravel, PHP, MySQL, dan teknologi pendukung lainnya.
+            </p>
+
           </div>
 
           {/* Filter */}
@@ -58,21 +64,27 @@ function Projects() {
 
         </div>
 
-        {/* Projects */}
+        {/* Daftar Proyek */}
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 
           {filteredProjects.map((project) => (
             <article
               key={project.id}
-              className="overflow-hidden rounded-3xl border border-white/10 bg-slate-900 transition duration-300 hover:-translate-y-2 hover:border-cyan-400/30"
+              className="group overflow-hidden rounded-3xl border border-white/10 bg-slate-900 transition duration-300 hover:-translate-y-2 hover:border-cyan-400/30 hover:shadow-xl hover:shadow-cyan-500/5"
             >
 
-              <img
-                src={project.image}
-                alt={project.title}
-                className="h-52 w-full object-cover"
-              />
+              {/* Gambar */}
+              <div className="overflow-hidden">
 
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="h-52 w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+
+              </div>
+
+              {/* Isi */}
               <div className="p-6">
 
                 <p className="text-xs font-bold uppercase tracking-wider text-cyan-400">
@@ -87,8 +99,9 @@ function Projects() {
                   {project.description}
                 </p>
 
-                {/* Technology */}
+                {/* Teknologi */}
                 <div className="mt-5 flex flex-wrap gap-2">
+
                   {project.tech.map((technology) => (
                     <span
                       key={technology}
@@ -97,13 +110,17 @@ function Projects() {
                       {technology}
                     </span>
                   ))}
+
                 </div>
 
+                {/* Tautan */}
                 <a
-                  href="#"
+                  href={project.link || "#"}
+                  target={project.link ? "_blank" : undefined}
+                  rel={project.link ? "noopener noreferrer" : undefined}
                   className="mt-6 inline-block text-sm font-bold text-white transition hover:text-cyan-400"
                 >
-                  View Project →
+                  Lihat Sistem →
                 </a>
 
               </div>

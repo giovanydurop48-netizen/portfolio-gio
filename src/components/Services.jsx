@@ -13,7 +13,7 @@ function Services() {
         </p>
 
         <h2 className="mt-3 text-4xl font-black text-white sm:text-5xl">
-          What I Can Do.
+           yang Bisa Saya Lakukan.
         </h2>
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">

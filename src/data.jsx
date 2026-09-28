@@ -1,0 +1,54 @@
+import hewan from "./assets/hewan.png";
+import memo from "./assets/memo.png";
+
+export const services = [
+  {
+    id: 1,
+    icon: "⌘",
+    title: "Web Development",
+    description:
+      "Membangun website modern, cepat, responsive, dan mudah dikembangkan menggunakan teknologi terbaru.",
+  },
+
+  {
+    id: 2,
+    icon: "✦",
+    title: "UI/UX Design",
+    description:
+      "Membuat interface yang clean, modern, intuitif, dan nyaman digunakan oleh pengguna.",
+  },
+
+  {
+    id: 3,
+    icon: "◫",
+    title: "Responsive Design",
+    description:
+      "Memastikan website dapat tampil dengan baik pada desktop, tablet, dan smartphone.",
+  },
+];
+
+
+export const projects = [
+
+
+  {
+    id: 1,
+    title: "Penitipan Hewan",
+    category: "Web Penitipan Hewan",
+    description:
+      "Website untuk penitipan hewan modern dengan tampilan clean dan fokus pada user experience.",
+    image: hewan,
+    tech: ["Laravel", "PHP", "MySQL"],
+  },
+  {
+
+  id: 2,
+  title: "Sitem Memo Laboratorium",
+  categori: "wab Sistem Memo Laboratorium",
+  description:
+  "Web ini untuk memobuat Memo untuk kegiatan belajar tamahan di Laboratorium",
+  image: memo,
+  tech: ["Laravel", "PHP","MySQL"],
+  link: "http://sistem-memo.test/" 
+  },
+];

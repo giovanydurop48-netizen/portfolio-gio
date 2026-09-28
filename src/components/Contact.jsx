@@ -1,149 +1,108 @@
-import { useState } from "react";
-
 function Contact() {
-
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const handleChange = (event) => {
-    setFormData({
-      ...formData,
-      [event.target.name]: event.target.value,
-    });
-  };
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-
-    setIsSubmitted(true);
-
-    setFormData({
-      name: "",
-      email: "",
-      message: "",
-    });
-  };
+  const kontak = [
+    {
+      nama: "Instagram",
+      keterangan: "Hubungi saya melalui Instagram",
+      link: "https://instagram.com/Gio_Feri",
+      ikon: "◎",
+    },
+    {
+      nama: "WhatsApp",
+      keterangan: "Kirim pesan melalui WhatsApp",
+      link: "https://wa.me/6282313352945",
+      ikon: "◉",
+    },
+    {
+      nama: "Email",
+      keterangan: "Kirim pesan melalui email",
+      link: "mailto:giovany.durop48@smk.belajar.id",
+      ikon: "✉",
+    },
+  ];
 
   return (
     <section
       id="contact"
-      className="bg-slate-900/40 px-6 py-24"
+      className="relative overflow-hidden px-6 py-24"
     >
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2">
+      {/* Cahaya Latar */}
+      <div className="pointer-events-none absolute left-1/2 top-1/3 -z-10 h-96 w-96 -translate-x-1/2 rounded-full bg-cyan-500/10 blur-[140px]" />
 
-        {/* Left */}
-        <div>
+      <div className="mx-auto max-w-5xl">
+
+        {/* Judul */}
+        <div className="text-center">
 
           <p className="text-sm font-bold uppercase tracking-[0.25em] text-cyan-400">
-            Contact
+            Kontak
           </p>
 
           <h2 className="mt-3 text-4xl font-black text-white sm:text-5xl">
-            Let's Work Together.
+            Mari Terhubung.
           </h2>
 
-          <p className="mt-5 max-w-lg leading-8 text-slate-400">
-            Punya ide atau project yang ingin dibuat?
-            Kirim pesan kepada saya dan mari diskusikan
-            bagaimana kita bisa membuatnya menjadi nyata.
+          <p className="mx-auto mt-4 max-w-2xl leading-7 text-slate-400">
+            Jika ingin berdiskusi, bekerja sama, atau mengetahui lebih
+            lanjut tentang proyek saya, silakan hubungi saya melalui
+            salah satu kontak berikut.
           </p>
-
-          <div className="mt-8 space-y-4">
-
-            <p className="text-slate-300">
-              ✉ hello@portfolio.com
-            </p>
-
-            <p className="text-slate-300">
-              📍 Indonesia
-            </p>
-
-            <p className="text-slate-300">
-              💻 Available for Freelance
-            </p>
-
-          </div>
 
         </div>
 
-        {/* Form */}
-        <form
-          onSubmit={handleSubmit}
-          className="rounded-3xl border border-white/10 bg-slate-950 p-6 sm:p-8"
-        >
+        {/* Pilihan Kontak */}
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
 
-          {/* Name */}
-          <div>
-            <label className="text-sm font-medium text-slate-300">
-              Name
-            </label>
+          {kontak.map((item) => (
+            <a
+              key={item.nama}
+              href={item.link}
+              target={
+                item.nama === "Email"
+                  ? undefined
+                  : "_blank"
+              }
+              rel={
+                item.nama === "Email"
+                  ? undefined
+                  : "noopener noreferrer"
+              }
+              className="group rounded-3xl border border-white/10 bg-slate-900/70 p-7 text-center backdrop-blur transition duration-300 hover:-translate-y-2 hover:border-cyan-400/40 hover:bg-cyan-400/5 hover:shadow-xl hover:shadow-cyan-500/10"
+            >
 
-            <input
-              required
-              type="text"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              placeholder="Nama kamu"
-              className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none transition focus:border-cyan-400"
-            />
-          </div>
+              {/* Ikon */}
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-400/10 text-2xl text-cyan-400 transition duration-300 group-hover:scale-110 group-hover:bg-cyan-400 group-hover:text-slate-950">
+                {item.ikon}
+              </div>
 
-          {/* Email */}
-          <div className="mt-5">
-            <label className="text-sm font-medium text-slate-300">
-              Email
-            </label>
+              {/* Nama */}
+              <h3 className="mt-5 text-xl font-bold text-white">
+                {item.nama}
+              </h3>
 
-            <input
-              required
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="email@example.com"
-              className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none transition focus:border-cyan-400"
-            />
-          </div>
+              {/* Keterangan */}
+              <p className="mt-2 text-sm leading-6 text-slate-500 group-hover:text-slate-400">
+                {item.keterangan}
+              </p>
 
-          {/* Message */}
-          <div className="mt-5">
-            <label className="text-sm font-medium text-slate-300">
-              Message
-            </label>
+              {/* Tombol */}
+              <div className="mt-5 text-sm font-bold text-cyan-400">
+                Hubungi Saya →
+              </div>
 
-            <textarea
-              required
-              name="message"
-              value={formData.message}
-              onChange={handleChange}
-              rows="5"
-              placeholder="Ceritakan project kamu..."
-              className="mt-2 w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none transition focus:border-cyan-400"
-            />
-          </div>
+            </a>
+          ))}
 
-          {/* Button */}
-          <button
-            type="submit"
-            className="mt-6 w-full rounded-xl bg-cyan-400 px-5 py-3 font-bold text-slate-950 transition hover:bg-cyan-300"
-          >
-            Send Message
-          </button>
+        </div>
 
-          {/* Success */}
-          {isSubmitted && (
-            <div className="mt-4 rounded-xl bg-emerald-400/10 p-4 text-center text-sm text-emerald-400">
-              ✓ Pesan berhasil dikirim!
-            </div>
-          )}
+        {/* Penutup */}
+        <div className="mt-14 text-center">
 
-        </form>
+          <p className="text-sm text-slate-600">
+            Saya akan dengan senang hati menerima pesan dan kesempatan
+            untuk bekerja sama.
+          </p>
+
+        </div>
 
       </div>
     </section>

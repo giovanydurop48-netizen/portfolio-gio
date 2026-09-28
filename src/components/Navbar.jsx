@@ -5,23 +5,23 @@ function Navbar() {
 
   const menu = [
     {
-      name: "Home",
+      name: "Beranda",
       link: "#home",
     },
     {
-      name: "About",
+      name: "Tentang",
       link: "#about",
     },
     {
-      name: "Services",
+      name: "Layanan",
       link: "#services",
     },
     {
-      name: "Projects",
+      name: "Proyek",
       link: "#projects",
     },
     {
-      name: "Contact",
+      name: "Kontak",
       link: "#contact",
     },
   ];
@@ -35,10 +35,10 @@ function Navbar() {
           href="#home"
           className="text-2xl font-black tracking-tight"
         >
-          Siti<span className="text-cyan-400">.</span>
+          Gio<span className="text-cyan-400">.</span>
         </a>
 
-        {/* Desktop Menu */}
+        {/* Menu Desktop */}
         <div className="hidden items-center gap-8 md:flex">
           {menu.map((item) => (
             <a
@@ -54,11 +54,11 @@ function Navbar() {
             href="#contact"
             className="rounded-full bg-cyan-400 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-300"
           >
-            Let's Talk
+            Hubungi Saya
           </a>
         </div>
 
-        {/* Mobile Button */}
+        {/* Tombol Mobile */}
         <button
           onClick={() => setIsOpen(!isOpen)}
           className="rounded-lg border border-white/10 px-3 py-2 text-white md:hidden"
@@ -67,7 +67,7 @@ function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Menu Mobile */}
       {isOpen && (
         <div className="border-t border-white/10 bg-slate-950 px-6 py-5 md:hidden">
           <div className="flex flex-col gap-5">
@@ -87,7 +87,7 @@ function Navbar() {
               onClick={() => setIsOpen(false)}
               className="rounded-full bg-cyan-400 px-5 py-3 text-center font-bold text-slate-950"
             >
-              Let's Talk
+              Hubungi Saya
             </a>
           </div>
         </div>
