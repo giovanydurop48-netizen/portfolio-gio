@@ -15,7 +15,7 @@ function About() {
           {/* Title */}
           <div>
             <h2 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">
-              Turning Ideas Into Useful Digital Products.
+             Mengubah Ide Menjadi Produk Digital yang Bermanfaat.
             </h2>
 
             <div className="mt-8 h-1 w-20 rounded-full bg-cyan-400" />
