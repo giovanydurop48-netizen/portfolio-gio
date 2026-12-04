@@ -1,5 +1,6 @@
 import hewan from "./assets/hewan.png";
 import memo from "./assets/memo.png";
+import admin from "./assets/admin.png";
 
 export const services = [
   {
@@ -51,4 +52,15 @@ export const projects = [
   tech: ["Laravel", "PHP","MySQL"],
   link: "http://sistem-memo.test/" 
   },
+
+  {
+    id: 3,
+    title: "Sistem infomasi keuangan",
+    category: "Web Sistem Informasi Keuangan",
+    description:
+      "Website untuk mengelola keuangan dengan fitur laporan dan analisis keuangan.",
+      image: admin,
+      tech: ["Laravel", "php", "MySQL"],
+
+  }
 ];
