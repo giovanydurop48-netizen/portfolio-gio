@@ -3,28 +3,60 @@ import hewanImage from "../assets/hewan.png";
 import memoImage from "../assets/memo.png";
 import adminImage from "../assets/admin.png";
 
+const fallbackProjects = [
+  {
+    id: 1,
+    category: "Sistem Informasi",
+    title: "Sistem Informasi Pendataan Hewan",
+    description:
+      "Aplikasi manajemen data hewan ternak dan peliharaan berbasis web untuk pencatatan riwayat kesehatan dan populasi secara terstruktur.",
+    image: "hewan",
+    tech: ["Laravel", "PHP", "MySQL", "Tailwind CSS"],
+    demo_url: "",
+  },
+  {
+    id: 2,
+    category: "Aplikasi Web",
+    title: "Sistem Memo & Disposisi Digital",
+    description:
+      "Sistem pengelolaan surat masuk, memo internal, dan pelacakan status disposisi secara real-time untuk mempercepat alur administrasi.",
+    image: "memo",
+    tech: ["Laravel", "PHP", "MySQL", "JavaScript"],
+    demo_url: "",
+  },
+  {
+    id: 3,
+    category: "Dashboard Admin",
+    title: "Admin Panel & Manajemen Portofolio",
+    description:
+      "Dashboard administrator lengkap dengan fitur autentikasi dan CRUD untuk mengelola konten proyek secara dinamis.",
+    image: "admin",
+    tech: ["Laravel", "React", "REST API", "MySQL"],
+    demo_url: "",
+  },
+];
+
 function Projects() {
-  const [projects, setProjects] = useState([]);
+  const [projects, setProjects] = useState(fallbackProjects);
   const [activeCategory, setActiveCategory] = useState("Semua");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     fetch("http://127.0.0.1:8000/api/projects")
       .then((response) => {
         if (!response.ok) {
-          throw new Error("Gagal mengambil data proyek");
+          throw new Error("API lokal tidak aktif");
         }
-
         return response.json();
       })
       .then((data) => {
-        setProjects(data);
+        if (Array.isArray(data) && data.length > 0) {
+          setProjects(data);
+        }
         setLoading(false);
       })
-      .catch((error) => {
-        console.error(error);
-        setError("Data proyek tidak dapat dimuat.");
+      .catch(() => {
+        setProjects(fallbackProjects);
         setLoading(false);
       });
   }, []);
@@ -86,15 +118,8 @@ function Projects() {
           </div>
         )}
 
-        {/* Error */}
-        {error && (
-          <div className="mt-10 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-center text-red-400">
-            {error}
-          </div>
-        )}
-
         {/* Daftar Proyek */}
-        {!loading && !error && (
+        {!loading && (
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredProjects.map((project) => (
               <article
