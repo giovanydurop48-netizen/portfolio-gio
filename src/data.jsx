@@ -1,6 +1,7 @@
 import hewan from "./assets/hewan.png";
 import memo from "./assets/memo.png";
 import admin from "./assets/admin.png";
+import mtk from "./assets/mtk.png";
 
 export const services = [
   {
@@ -63,4 +64,15 @@ export const projects = [
       tech: ["Laravel", "php", "MySQL"],
 
   }
+
+  { 
+    id: 4,
+    title: "sistem belajar matematika",
+    category: "Web Sistem Belajar Matematika",
+    description:
+    "Website untuk belajar matematika dengan fitur latihan soal dan pembahasan.",
+    image: mtk,
+    tech: [react,],
+
+  },
 ];

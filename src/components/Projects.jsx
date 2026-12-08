@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import hewanImage from "../assets/hewan.png";
 import memoImage from "../assets/memo.png";
 import adminImage from "../assets/admin.png";
+import mtkImage from "../assets/mtk.png";
 
 const fallbackProjects = [
   {
@@ -137,7 +138,9 @@ function Projects() {
                             ? memoImage
                             : project.image === "admin"
                               ? adminImage
-                              : null
+                            : project.image === "mtk"
+                                ? mtkImage
+                                : null
                       }
                       alt={project.title}
                       className="h-52 w-full object-cover transition duration-500 group-hover:scale-105"
