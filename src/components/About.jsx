@@ -25,8 +25,8 @@ function About() {
           <div className="space-y-5 leading-8 text-slate-400">
 
             <p>
-              Saya adalah seorang developer yang tertarik pada frontend
-              development dan UI/UX design.
+              Saya adalah seorang developer yang tertarik pada backend
+              development dan SQL,MariaDB .
             </p>
 
             <p>
