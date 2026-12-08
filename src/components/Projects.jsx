@@ -27,7 +27,7 @@ const fallbackProjects = [
   {
     id: 3,
     category: "Dashboard Admin",
-    title: "Admin Panel & Manajemen Portofolio",
+    title: "Admin Panel & data produk",
     description:
       "Dashboard administrator lengkap dengan fitur autentikasi dan CRUD untuk mengelola konten proyek secara dinamis.",
     image: "admin",
