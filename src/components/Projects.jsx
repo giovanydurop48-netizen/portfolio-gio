@@ -44,6 +44,16 @@ const fallbackProjects = [
       "Website untuk belajar matematika dengan fitur latihan soal dan pembahasan.",
     image: "mtk",
     tech: ["React"],
+  },
+
+  {
+    id: 5,
+    category: "Sistem sejara",
+    title: "Sistem sejara",
+    description:
+      "Website untuk belajar sejarah dengan fitur latihan soal dan pembahasan.",
+    image: "mtk",
+    tech: ["Prototype React"],
   }
 ];
 
@@ -150,7 +160,9 @@ function Projects() {
                               ? adminImage
                             : project.image === "mtk"
                                 ? mtkImage
-                                : null
+                                :project.image
+                                ?sejaraImage
+                                :null
                       }
                       alt={project.title}
                       className="h-52 w-full object-cover transition duration-500 group-hover:scale-105"

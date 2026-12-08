@@ -2,6 +2,7 @@ import hewan from "./assets/hewan.png";
 import memo from "./assets/memo.png";
 import admin from "./assets/admin.png";
 import mtk from "./assets/mtk.png";
+import sejara from "./assets/sejara.png"
 
 export const services = [
   {
@@ -74,5 +75,15 @@ export const projects = [
       image: mtk,
       tech: ["react"],
 
+  },
+
+  {
+    id:5,
+    title: "sistem belajar sejarah",
+    category: "Web Sistem Belajar Sejarah",
+    description:
+    "Website untuk belajar sejarah dengan fitur latihan soal dan pembahasan.",
+      image: sejara,
+      tech: ["Prototype React"],
   },
 ];
