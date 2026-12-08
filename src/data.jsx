@@ -71,7 +71,7 @@ export const projects = [
     title: "sistem belajar matematika",
     category: "Web Sistem Belajar Matematika",
     description:
-    "Website untuk belajar matematika dengan fitur latihan soal dan pembahasan.",
+    "sistem untuk belajar matematika dengan fitur latihan soal dan pembahasan.",
       image: mtk,
       tech: ["react"],
 
@@ -82,7 +82,7 @@ export const projects = [
     title: "sistem belajar sejarah",
     category: "Web Sistem Belajar Sejarah",
     description:
-    "Website untuk belajar sejarah dengan fitur latihan soal dan pembahasan.",
+    "sistem untuk belajar sejarah dengan fitur latihan soal dan pembahasan.",
       image: sejara,
       tech: ["Prototype React"],
   },
