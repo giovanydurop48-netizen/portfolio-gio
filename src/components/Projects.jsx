@@ -41,7 +41,7 @@ const fallbackProjects = [
     category: "Sistem Belajar Matematika",
     title: "Sistem Belajar Matematika",
     description:
-      "Website untuk belajar matematika dengan fitur latihan soal dan pembahasan.",
+      "Sistem untuk belajar matematika dengan fitur latihan soal dan pembahasan.",
     image: "mtk",
     tech: ["React"],
   },
@@ -51,7 +51,7 @@ const fallbackProjects = [
     category: "Sistem sejara",
     title: "Sistem sejara",
     description:
-      "Website untuk belajar sejarah dengan fitur latihan soal dan pembahasan.",
+      "Sistem untuk belajar sejarah dengan fitur latihan soal dan pembahasan.",
     image: "mtk",
     tech: ["Prototype React"],
   }
