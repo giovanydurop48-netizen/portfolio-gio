@@ -3,6 +3,7 @@ import hewanImage from "../assets/hewan.png";
 import memoImage from "../assets/memo.png";
 import adminImage from "../assets/admin.png";
 import mtkImage from "../assets/mtk.png";
+import sejaraImage from "../assets/sejara.png";
 
 const fallbackProjects = [
   {
@@ -10,7 +11,7 @@ const fallbackProjects = [
     category: "Sistem Informasi",
     title: "Sistem Informasi Pendataan Hewan",
     description:
-      "Aplikasi manajemen data hewan ternak dan peliharaan berbasis web untuk pencatatan riwayat kesehatan dan populasi secara terstruktur.",
+      "Aplikasi manajemen data hewan ternak dan peliharaan berbasis web secara terstruktur.",
     image: "hewan",
     tech: ["Laravel", "PHP", "MySQL", "Tailwind CSS"],
     demo_url: "",
@@ -52,7 +53,7 @@ const fallbackProjects = [
     title: "Sistem sejara",
     description:
       "Sistem untuk belajar sejarah dengan fitur latihan soal dan pembahasan.",
-    image: "mtk",
+    image: "sejara",
     tech: ["Prototype React"],
   }
 ];

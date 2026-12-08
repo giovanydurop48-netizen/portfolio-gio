@@ -2,7 +2,7 @@ import hewan from "./assets/hewan.png";
 import memo from "./assets/memo.png";
 import admin from "./assets/admin.png";
 import mtk from "./assets/mtk.png";
-import sejara from "./assets/sejara.png"
+import sejara from "./assets/sejara.png";
 
 export const services = [
   {
