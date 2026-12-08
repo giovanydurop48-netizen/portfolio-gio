@@ -63,7 +63,7 @@ export const projects = [
       image: admin,
       tech: ["Laravel", "php", "MySQL"],
 
-  }
+  },
 
   { 
     id: 4,
@@ -71,8 +71,8 @@ export const projects = [
     category: "Web Sistem Belajar Matematika",
     description:
     "Website untuk belajar matematika dengan fitur latihan soal dan pembahasan.",
-    image: mtk,
-    tech: [react,],
+      image: mtk,
+      tech: ["react"],
 
   },
 ];
