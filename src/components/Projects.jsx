@@ -35,6 +35,16 @@ const fallbackProjects = [
     tech: ["Laravel", "React", "REST API", "MySQL"],
     demo_url: "",
   },
+
+  {
+    id: 4,
+    category: "Sistem Belajar Matematika",
+    title: "Sistem Belajar Matematika",
+    description:
+      "Website untuk belajar matematika dengan fitur latihan soal dan pembahasan.",
+    image: "mtk",
+    tech: ["React"],
+  }
 ];
 
 function Projects() {
