@@ -3,7 +3,7 @@ function Contact() {
     {
       nama: "Instagram",
       keterangan: "Hubungi saya melalui Instagram",
-      link: "https://instagram.com/gitoferi",
+      link: "https://www.instagram.com/gitoferi/",
       ikon: "◎",
     },
     {
