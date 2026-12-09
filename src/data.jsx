@@ -79,7 +79,7 @@ export const projects = [
   },
 
   {
-    id:5,
+    id: 5,
     title: "sistem belajar sejarah",
     category: "Web Sistem Belajar Sejarah",
     description:

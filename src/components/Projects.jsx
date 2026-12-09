@@ -174,7 +174,7 @@ function Projects() {
                                 ? mtkImage
                                 :project.image
                                 ?sejaraImage
-                                  :project.image === "disiplin"
+                                  :project.image === "disiplinw"
                                     ? disiplinImage
                                 :null
                       }
