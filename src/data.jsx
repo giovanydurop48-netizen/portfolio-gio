@@ -3,6 +3,7 @@ import memo from "./assets/memo.png";
 import admin from "./assets/admin.png";
 import mtk from "./assets/mtk.png";
 import sejara from "./assets/sejara.png";
+import disiplin from "./assets/disiplin.png";
 
 export const services = [
   {
@@ -85,5 +86,15 @@ export const projects = [
     "sistem untuk belajar sejarah dengan fitur latihan soal dan pembahasan.",
       image: sejara,
       tech: ["Prototype React"],
+  },
+
+  {
+    id: 6,
+    title: "Sistem disiplin waktu siswa",
+    category: "sistem disiplin waktu siswa",
+    description:
+    "sistem untuk mengelola disiplin waktu siswa dengan fitur absensi dan laporan.",
+      image: disiplin,
+      tech: ["React, Tailwind CSS"],
   },
 ];

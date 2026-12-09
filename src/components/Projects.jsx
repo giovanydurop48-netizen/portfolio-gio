@@ -4,6 +4,7 @@ import memoImage from "../assets/memo.png";
 import adminImage from "../assets/admin.png";
 import mtkImage from "../assets/mtk.png";
 import sejaraImage from "../assets/sejara.png";
+import disiplinImage from "../assets/disiplin.png";
 
 const fallbackProjects = [
   {
@@ -55,6 +56,16 @@ const fallbackProjects = [
       "Sistem untuk belajar sejarah dengan fitur latihan soal dan pembahasan.",
     image: "sejara",
     tech: ["Prototype React"],
+  },
+
+  {
+    id : 6,
+    category: "Sistem disiplin waktu siswa",
+    title: "Sistem disiplin waktu siswa",
+    description:
+      "Sistem untuk mengelola disiplin waktu siswa dengan fitur absensi dan laporan.",
+    image: "disiplin",
+    tech: ["React", "Tailwind CSS"],
   }
 ];
 
@@ -163,6 +174,8 @@ function Projects() {
                                 ? mtkImage
                                 :project.image
                                 ?sejaraImage
+                                  :project.image === "disiplin"
+                                    ? disiplinImage
                                 :null
                       }
                       alt={project.title}
